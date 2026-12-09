@@ -1,0 +1,31 @@
+# R files, env, variables, etc
+.Rhistory
+.Rapp.history
+.Renviron
+.env
+.RData
+.RDataTmp
+.Ruserdata
+
+# R CMD outputs
+/*.tar.gz
+/*.Rcheck/
+
+# RStudio files
+.Rproj.user/
+
+# produced vignettes
+vignettes/*.html
+vignettes/*.pdf
+
+# OAuth2 token, see https://github.com/hadley/httr/releases/tag/v0.3
+.httr-oauth
+# Caches and temps
+*_cache/
+/cache/
+*.utf8.md
+*.knit.md
+
+# OS files
+.DS_Store
+
