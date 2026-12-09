@@ -1,0 +1,577 @@
+variant	dataset	population	AF_pct	order_af
+R264C  (missense)  AC=291	TOPMed Freeze 10	European American (n=47k)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	African American (n=34k)	0.303862	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Other (n=5,777)	0.0952051	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0477099	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0459348	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Brazilian (n=3,036)	0.23056700000000002	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Cuban (n=1,966)	0.076297	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Mexican American (n=1,817)	0.0550358	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Dominican (n=1,548)	0.322997	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	African Caribbean (n=1,022)	0.440313	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	European (n=990)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Central American (n=780)	0.06410260000000001	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Asian American (n=674)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	South American (n=508)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.00440313
+R264C  (missense)  AC=291	TOPMed Freeze 10	Australian (n=117)	0.0	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	African/African-American (n=21k)	0.36373810856183547	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	Amish (n=456)	0.0	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	Admixed American (n=22k)	0.013327558058174791	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	East Asian (n=20k)	0.0	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	Finnish (n=27k)	0.0015793796196853875	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	Middle Eastern (n=2,884)	0.03299241174529858	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	Non-Finnish European (n=556k)	0.0005932675992833327	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	South Asian (n=43k)	0.0010979841011902148	0.00440313
+R264C  (missense)  AC=291	gnomAD v4	Remaining (n=30k)	0.01440138253272314	0.00440313
+P28L  (missense)  AC=261	TOPMed Freeze 10	European American (n=47k)	0.137579	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	African American (n=34k)	0.025075999999999998	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Pakistani (n=7,482)	0.227212	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Other (n=5,777)	0.0605851	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.00954198	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Mexican (n=4,246)	0.0942063	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Brazilian (n=3,036)	0.0658762	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Cuban (n=1,966)	0.127162	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Mexican American (n=1,817)	0.13758900000000002	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Dominican (n=1,548)	0.0645995	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	European (n=990)	0.151515	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Central American (n=780)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Asian American (n=674)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	South American (n=508)	0.0	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	South Asian American (n=237)	0.21097	0.00227212
+P28L  (missense)  AC=261	TOPMed Freeze 10	Australian (n=117)	0.0	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	African/African-American (n=21k)	0.02292711873550197	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	Amish (n=456)	0.0	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	Admixed American (n=22k)	0.03756997407671789	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0034683684794672587	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	East Asian (n=20k)	0.0023530519083250975	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	Finnish (n=27k)	0.04057748163335042	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	Middle Eastern (n=2,884)	0.08325008325008325	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	Non-Finnish European (n=556k)	0.15243217459532887	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	South Asian (n=43k)	0.2546570850484895	0.00227212
+P28L  (missense)  AC=261	gnomAD v4	Remaining (n=30k)	0.10036196117143797	0.00227212
+V239M  (missense)  AC=85	TOPMed Freeze 10	European American (n=47k)	0.00319952	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	African American (n=34k)	0.0678526	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Pakistani (n=7,482)	0.00668271	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Other (n=5,777)	0.0432751	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.019084	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0344511	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Mexican (n=4,246)	0.023551600000000002	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Brazilian (n=3,036)	0.131752	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Cuban (n=1,966)	0.0508647	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Dominican (n=1,548)	0.0645995	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	European (n=990)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Central American (n=780)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Asian American (n=674)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	South American (n=508)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.00131752
+V239M  (missense)  AC=85	TOPMed Freeze 10	Australian (n=117)	0.0	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	African/African-American (n=21k)	0.09193625752811384	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	Amish (n=456)	0.0	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	Admixed American (n=22k)	0.008330001332800213	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	East Asian (n=20k)	0.0	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	Finnish (n=27k)	0.0	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	Middle Eastern (n=2,884)	0.0165016501650165	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	Non-Finnish European (n=556k)	0.002881478028730031	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	South Asian (n=43k)	0.0065880492786086035	0.00131752
+V239M  (missense)  AC=85	gnomAD v4	Remaining (n=30k)	0.008000256008192262	0.00131752
+S285F  (missense)  AC=21	TOPMed Freeze 10	European American (n=47k)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	African American (n=34k)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Pakistani (n=7,482)	0.12028900000000001	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Other (n=5,777)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	European (n=990)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Central American (n=780)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Asian American (n=674)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	South American (n=508)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.00120289
+S285F  (missense)  AC=21	TOPMed Freeze 10	Australian (n=117)	0.0	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	African/African-American (n=21k)	0.0	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	Amish (n=456)	0.0	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	Admixed American (n=22k)	0.0	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	East Asian (n=20k)	0.0	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	Finnish (n=27k)	0.0	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	Middle Eastern (n=2,884)	0.01665001665001665	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	Non-Finnish European (n=556k)	8.480009226250039e-05	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	South Asian (n=43k)	0.10562450488513335	0.00120289
+S285F  (missense)  AC=21	gnomAD v4	Remaining (n=30k)	0.0064100509599051315	0.00120289
+V110M  (missense)  AC=10	TOPMed Freeze 10	European American (n=47k)	0.0010665100000000001	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	African American (n=34k)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Other (n=5,777)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Brazilian (n=3,036)	0.0658762	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	European (n=990)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Central American (n=780)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	South American (n=508)	0.09842519999999999	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000984252
+V110M  (missense)  AC=10	TOPMed Freeze 10	Australian (n=117)	0.0	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	African/African-American (n=21k)	0.0013325160568184848	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	Amish (n=456)	0.0	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	Admixed American (n=22k)	0.004997667755047644	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	East Asian (n=20k)	0.00445573229960344	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	Finnish (n=27k)	0.0	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	Non-Finnish European (n=556k)	0.0018644415404354998	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	South Asian (n=43k)	0.0010978394519585457	0.000984252
+V110M  (missense)  AC=10	gnomAD v4	Remaining (n=30k)	0.003199795213106361	0.000984252
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	European American (n=47k)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	African American (n=34k)	0.038351500000000004	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Other (n=5,777)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Brazilian (n=3,036)	0.016469	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0978474	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	European (n=990)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Central American (n=780)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	South American (n=508)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000978474
+PT35PA  (missense)  AC=33	TOPMed Freeze 10	Australian (n=117)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	African/African-American (n=21k)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	Amish (n=456)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	Admixed American (n=22k)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	East Asian (n=20k)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	Finnish (n=27k)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	Non-Finnish European (n=556k)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	South Asian (n=43k)	0.0	0.000978474
+PT35PA  (missense)  AC=33	gnomAD v4	Remaining (n=30k)	0.0	0.000978474
+D105G  (missense)  AC=4	TOPMed Freeze 10	European American (n=47k)	0.0010665100000000001	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	African American (n=34k)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Other (n=5,777)	0.00865501	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	European (n=990)	0.0505051	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Central American (n=780)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	South American (n=508)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000505051
+D105G  (missense)  AC=4	TOPMed Freeze 10	Australian (n=117)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	African/African-American (n=21k)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	Amish (n=456)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	Admixed American (n=22k)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	East Asian (n=20k)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	Finnish (n=27k)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	Non-Finnish European (n=556k)	0.000932201809827441	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	South Asian (n=43k)	0.0	0.000505051
+D105G  (missense)  AC=4	gnomAD v4	Remaining (n=30k)	0.0	0.000505051
+C192R  (missense)  AC=4	TOPMed Freeze 10	European American (n=47k)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	African American (n=34k)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Other (n=5,777)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0381679	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	European (n=990)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Central American (n=780)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	South American (n=508)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000381679
+C192R  (missense)  AC=4	TOPMed Freeze 10	Australian (n=117)	0.0	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	African/African-American (n=21k)	0.0013365410318096765	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	Amish (n=456)	0.0	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	Admixed American (n=22k)	0.0016758840288252053	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	East Asian (n=20k)	0.0	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	Finnish (n=27k)	0.0	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	Non-Finnish European (n=556k)	0.0	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	South Asian (n=43k)	0.0	0.000381679
+C192R  (missense)  AC=4	gnomAD v4	Remaining (n=30k)	0.0	0.000381679
+P31T  (missense)  AC=5	TOPMed Freeze 10	European American (n=47k)	0.0010665100000000001	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	African American (n=34k)	0.00147506	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Pakistani (n=7,482)	0.013365400000000001	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Other (n=5,777)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	European (n=990)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Central American (n=780)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	South American (n=508)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000133654
+P31T  (missense)  AC=5	TOPMed Freeze 10	Australian (n=117)	0.0	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	African/African-American (n=21k)	0.0013479632275631521	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	Amish (n=456)	0.0	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	Admixed American (n=22k)	0.0	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	East Asian (n=20k)	0.0	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	Finnish (n=27k)	0.0	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	Non-Finnish European (n=556k)	0.0005172066016250631	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	South Asian (n=43k)	0.013875078047314015	0.000133654
+P31T  (missense)  AC=5	gnomAD v4	Remaining (n=30k)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	European American (n=47k)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	African American (n=34k)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Pakistani (n=7,482)	0.013365400000000001	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Other (n=5,777)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	European (n=990)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Central American (n=780)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	South American (n=508)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000133654
+R264H  (missense)  AC=4	TOPMed Freeze 10	Australian (n=117)	0.0	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	African/African-American (n=21k)	0.0	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	Amish (n=456)	0.0	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	Admixed American (n=22k)	0.0016661112962345884	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0033786066626123384	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	East Asian (n=20k)	0.0	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	Finnish (n=27k)	0.0	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	Non-Finnish European (n=556k)	0.0005085107753433295	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	South Asian (n=43k)	0.009881856910711933	0.000133654
+R264H  (missense)  AC=4	gnomAD v4	Remaining (n=30k)	0.004800307219662059	0.000133654
+R204H  (missense)  AC=12	TOPMed Freeze 10	European American (n=47k)	0.00533254	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	African American (n=34k)	0.00295011	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Other (n=5,777)	0.00865501	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Mexican (n=4,246)	0.011775800000000001	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	European (n=990)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Central American (n=780)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	South American (n=508)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000117758
+R204H  (missense)  AC=12	TOPMed Freeze 10	Australian (n=117)	0.0	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	African/African-American (n=21k)	0.005341452340891489	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	Amish (n=456)	0.0	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	Admixed American (n=22k)	0.005002000800320128	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0033815771675909643	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	East Asian (n=20k)	0.0	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	Finnish (n=27k)	0.0	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	Non-Finnish European (n=556k)	0.009408390249856331	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	South Asian (n=43k)	0.0010980805551895289	0.000117758
+R204H  (missense)  AC=12	gnomAD v4	Remaining (n=30k)	0.006403073475268128	0.000117758
+P276S  (missense)  AC=9	TOPMed Freeze 10	European American (n=47k)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	African American (n=34k)	0.0103254	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Other (n=5,777)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	European (n=990)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Central American (n=780)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	South American (n=508)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000103254
+P276S  (missense)  AC=9	TOPMed Freeze 10	Australian (n=117)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	African/African-American (n=21k)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	Amish (n=456)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	Admixed American (n=22k)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	East Asian (n=20k)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	Finnish (n=27k)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	Non-Finnish European (n=556k)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	South Asian (n=43k)	0.0	0.000103254
+P276S  (missense)  AC=9	gnomAD v4	Remaining (n=30k)	0.0	0.000103254
+Q245K  (missense)  AC=10	TOPMed Freeze 10	European American (n=47k)	0.0074655500000000005	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	African American (n=34k)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Other (n=5,777)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Mexican (n=4,246)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Cuban (n=1,966)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Dominican (n=1,548)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Samoan (n=1,295)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Amish (n=1,111)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	European (n=990)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Central American (n=780)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Asian American (n=674)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Chinese American (n=601)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	South American (n=508)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	South Asian American (n=237)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	TOPMed Freeze 10	Australian (n=117)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	African/African-American (n=21k)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	Amish (n=456)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	Admixed American (n=22k)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	East Asian (n=20k)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	Finnish (n=27k)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	Middle Eastern (n=2,884)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	Non-Finnish European (n=556k)	0.004406906639682838	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	South Asian (n=43k)	0.0	7.46555e-05
+Q245K  (missense)  AC=10	gnomAD v4	Remaining (n=30k)	0.003201024327784891	7.46555e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	European American (n=47k)	0.0010665100000000001	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	African American (n=34k)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Pakistani (n=7,482)	0.00668271	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Other (n=5,777)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Mexican (n=4,246)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Cuban (n=1,966)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Dominican (n=1,548)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Samoan (n=1,295)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Amish (n=1,111)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	European (n=990)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Central American (n=780)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Asian American (n=674)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Chinese American (n=601)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	South American (n=508)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	South Asian American (n=237)	0.0	6.68271e-05
+R115H  (missense)  AC=4	TOPMed Freeze 10	Australian (n=117)	0.0	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	African/African-American (n=21k)	0.0	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	Amish (n=456)	0.0	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	Admixed American (n=22k)	0.006707807888382077	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	East Asian (n=20k)	0.0	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	Finnish (n=27k)	0.0	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	Middle Eastern (n=2,884)	0.0	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	Non-Finnish European (n=556k)	0.0004496653590398026	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	South Asian (n=43k)	0.00695587655637738	6.68271e-05
+R115H  (missense)  AC=4	gnomAD v4	Remaining (n=30k)	0.0016562324025307233	6.68271e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	European American (n=47k)	0.00319952	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	African American (n=34k)	0.00147506	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Other (n=5,777)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Mexican (n=4,246)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Cuban (n=1,966)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Dominican (n=1,548)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Samoan (n=1,295)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Amish (n=1,111)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	European (n=990)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Central American (n=780)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Asian American (n=674)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Chinese American (n=601)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	South American (n=508)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	South Asian American (n=237)	0.0	3.19952e-05
+R94C  (missense)  AC=4	TOPMed Freeze 10	Australian (n=117)	0.0	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	African/African-American (n=21k)	0.0026688729349595664	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	Amish (n=456)	0.0	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	Admixed American (n=22k)	0.0	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	East Asian (n=20k)	0.0	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	Finnish (n=27k)	0.0	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	Middle Eastern (n=2,884)	0.0	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	Non-Finnish European (n=556k)	0.0025422910109674434	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	South Asian (n=43k)	0.0010978876641342058	3.19952e-05
+R94C  (missense)  AC=4	gnomAD v4	Remaining (n=30k)	0.0	3.19952e-05
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	European American (n=47k)	0.0010665100000000001	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	African American (n=34k)	0.00295011	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Other (n=5,777)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	European (n=990)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Central American (n=780)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Chinese American (n=601)	0.0831947	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	South American (n=508)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	TOPMed Freeze 10	Australian (n=117)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	African/African-American (n=21k)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	Amish (n=456)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	Admixed American (n=22k)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	East Asian (n=20k)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	Finnish (n=27k)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	Non-Finnish European (n=556k)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	South Asian (n=43k)	0.0	0.000831947
+P35PX  (frameshift)  AC=4	gnomAD v4	Remaining (n=30k)	0.0	0.000831947
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	European American (n=47k)	0.0010665100000000001	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	African American (n=34k)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Pakistani (n=7,482)	0.0200481	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Other (n=5,777)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.555813	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	European (n=990)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Central American (n=780)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Asian American (n=674)	0.296736	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Chinese American (n=601)	0.582363	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	South American (n=508)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	TOPMed Freeze 10	Australian (n=117)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	African/African-American (n=21k)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	Amish (n=456)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	Admixed American (n=22k)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	East Asian (n=20k)	0.294314381270903	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	Finnish (n=27k)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	Non-Finnish European (n=556k)	0.0005932877123334345	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	South Asian (n=43k)	0.009882507960909191	0.00582363
+-202GA  (if-insertion)  AC=49	gnomAD v4	Remaining (n=30k)	0.00640225359326483	0.00582363
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	European American (n=47k)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	African American (n=34k)	0.0103254	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Pakistani (n=7,482)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Other (n=5,777)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Puerto Rican (n=5,240)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Costa Rican (n=4,354)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Mexican (n=4,246)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Brazilian (n=3,036)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Taiwan Chinese (n=2,159)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Cuban (n=1,966)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Mexican American (n=1,817)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Dominican (n=1,548)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Samoan (n=1,295)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Amish (n=1,111)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	African Caribbean (n=1,022)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	European (n=990)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Central American (n=780)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Asian American (n=674)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Chinese American (n=601)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	South American (n=508)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	South Asian American (n=237)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	TOPMed Freeze 10	Australian (n=117)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	African/African-American (n=21k)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	Amish (n=456)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	Admixed American (n=22k)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	Ashkenazi Jewish (n=13k)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	East Asian (n=20k)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	Finnish (n=27k)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	Middle Eastern (n=2,884)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	Non-Finnish European (n=556k)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	South Asian (n=43k)	0.0	0.000103254
+PLR276R  (if-deletion)  AC=9	gnomAD v4	Remaining (n=30k)	0.0	0.000103254
