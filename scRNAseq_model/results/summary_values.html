@@ -593,24 +593,30 @@ maximum difference of 86% for ligand PD-L1 and 10% for ligand PD-L2. At
 low ligand concentrations, the summed single-ligand model and
 competitive binding model have similar results, with a 1% difference in
 predicted occupancy occurring at ligand concentrations of 173.8 nM.</p>
+<p>Sample ligand concentrations from the scRNAseq dataset range from 0.0
+nM to 7.7 nM for PD-L1 and from 0.0 nM to 6.8 nM for PD-L2, with median
+ligand concentrations of 1.7 nM for PD-L1 and 0.7 nM for PD-L2. The
+median ligand concentration for both ligands is below the ligand
+concentration at which the summed single-ligand model exceeds 100%
+receptor occupancy (1,412.5 nM).</p>
 </div>
 <div id="wt-pd1-occupancy-and-ligand-share" class="section level3">
 <h3>WT PD1 occupancy and ligand share</h3>
-<p>PD-1 occupancy as modeled with WT kinetic rates ranges from 0% to 1%,
-with a median occupancy of 0%. PD-L1 expression is higher than PD-L2
-expression in 67 of 79 samples. Median PD-L1 concentration is 1.7 nM and
-median PD-L2 concentration is 0.7 nM, with PD-L1 making up a median of
-66% of total ligand expression (and therefore PD-L2 contributing a
-median of 34%). However, bound PD-1 is occupied by more PD-L2 than PD-L1
-in 59 of 79 samples, with a median PD-1 occupancy fraction of 19% for
-PD-L1 and 81% for PD-L2. Among samples with both ligands expressed, the
-median shift in ligand binding ratio relative to the expression ratio is
-8.55, ranging from 6.77 to 8.92.</p>
+<p>PD-1 occupancy as modeled with WT kinetic rates ranges from 0.005% to
+1.34%, with a median occupancy of 0.16%. PD-L1 expression is higher than
+PD-L2 expression in 67 of 79 samples. Median PD-L1 concentration is 1.7
+nM and median PD-L2 concentration is 0.7 nM, with PD-L1 making up a
+median of 66.06% of total ligand expression (and therefore PD-L2
+contributing a median of 33.94%). However, bound PD-1 is occupied by
+more PD-L2 than PD-L1 in 59 of 79 samples, with a median PD-1 occupancy
+fraction of 18.54% for PD-L1 and 81.46% for PD-L2. Among samples with
+both ligands expressed, the median shift in ligand binding ratio
+relative to the expression ratio is 8.55, ranging from 6.77 to 8.92.</p>
 </div>
 <div id="pd1-variant-occupancy-and-ligand-sharesource" class="section level3">
 <h3>PD1 variant occupancy and ligand share/source</h3>
 <p>All PD-1 variants result in increased PD-1 occupancy relative to WT
-(median ), with the highest occupancy observed for variant Triple
+(median 0.16%), with the highest occupancy observed for variant Triple
 (median 4.11%).</p>
 <p>The source of bound PD-1 varies by ligand and PD-1 variant, though
 the source population with the highest median contribution to bound PD-1
@@ -1009,8 +1015,8 @@ concentrations in 77 of 79 samples, with a median PD-1 concentration of
 PD-L2 concentration of 0.7 nM, resulting in a median summed ligand
 concnetration of 2.63 nM. The median fraction of ligand bound to PD-1
 ranges from 0.00% to 70.87% for PD-L1 and from 0.11% to 98.59% for
-PD-L2, with a median fraction of ligand bound of for PD-L1 and for PD-L2
-for the WT constants.</p>
+PD-L2, with a median fraction of ligand bound of 0.57% for PD-L1 and
+4.83% for PD-L2 for the WT constants.</p>
 <p>At the median PD-1 concentration of 24.07 nM, the median fraction of
 PD-L1 bound to PD-1 is 0.58% and the median fraction of PD-L2 bound to
 PD-1 is 4.92% for WT constants. In contrast, the median fraction of
