@@ -34,18 +34,18 @@ source(here::here("scripts", "01_process_scRNAseq.R"))
 source(here::here("scripts", "02_score_samples.R"))
 # Compare of single ligand and competitive models
 source(here::here("scripts", "03_fig1.R"))
-# Sensitivity of competitive model across dimensionless ratios (not used in manuscript)
-source(here::here("scripts", "04_fig2.R"))
 # Share of PD-1 bound by PD-L1 vs PD-L2 in competitive model
-source(here::here("scripts", "05_fig3.R"))
+source(here::here("scripts", "04_fig2.R"))
 # Share of PD-1 variants bound by ligands attributed to source populations
-source(here::here("scripts", "06_fig4.R")) 
+source(here::here("scripts", "05_fig3.R"))
 # Ligand use in excess receptor regime across PD-1 variants
-source(here::here("scripts", "07_fig5.R")) 
+source(here::here("scripts", "06_fig4.R")) 
 # Render HTML file with summary values
-rmarkdown::render(here::here("scripts", "08_text_numbers.rmd"),
+rmarkdown::render(here::here("scripts", "07_text_numbers.rmd"),
     output_format = "html_document",
     output_file = here::here("results", "summary_values.html"))
+# Supplemental figures
+source(here::here("scripts", "08_supplementals.R"))
 ```
 
 Figures (and numeric summaries) depend on calculations in `01_process_scRNAseq.R` and `02_score_samples.R`; any scripts after those two may be run in any order.
