@@ -24,18 +24,31 @@ Scripts resolve paths using the `here` package, anchored within the `scRNAseq_mo
 Scripts are named with a numbered prefix to indicate run order. The project environment is managed with `renv`; once the environment is set up, scripts can be sourced in the appropriate order.
 
 ```r
-renv::init() # initialize renv
-renv::restore() # restore package to environment
-source("scripts/01_process_scRNAseq.R") # prepare scRNAseq data
-source("scripts/02_score_samples.R") # run competitive model and write scores to csv
-source("scripts/03_fig1.R") # Comparison of single ligand and competitive models
-source("scripts/04_fig2.R") # Sensitivity of competitive model across dimensionless ratios
-source("scripts/05_fig3.R") # Share of PD-1 bound by PD-L1 vs PD-L2 in competitive model
-source("scripts/06_fig4.R") # Share of PD-1 variants bound by ligands attributed to source populations
-source("scripts/07_fig5.R") # Ligand use in excess receptor regime across PD-1 variants
+# Initialize renv
+renv::init()
+# Restore packages to environment
+renv::restore()
+# Prepare scRNAseq data
+source(here::here("scripts", "01_process_scRNAseq.R")) 
+# Run competitive model and write scores to csv
+source(here::here("scripts", "02_score_samples.R"))
+# Compare of single ligand and competitive models
+source(here::here("scripts", "03_fig1.R"))
+# Sensitivity of competitive model across dimensionless ratios (not used in manuscript)
+source(here::here("scripts", "04_fig2.R"))
+# Share of PD-1 bound by PD-L1 vs PD-L2 in competitive model
+source(here::here("scripts", "05_fig3.R"))
+# Share of PD-1 variants bound by ligands attributed to source populations
+source(here::here("scripts", "06_fig4.R")) 
+# Ligand use in excess receptor regime across PD-1 variants
+source(here::here("scripts", "07_fig5.R")) 
+# Render HTML file with summary values
+rmarkdown::render(here::here("scripts", "08_text_numbers.rmd"),
+    output_format = "html_document",
+    output_file = here::here("results", "summary_values.html"))
 ```
 
-Figures depend on calculations in `01_process_scRNAseq.R` and `02_score_samples.R`; any scripts after those two may be run in any order.
+Figures (and numeric summaries) depend on calculations in `01_process_scRNAseq.R` and `02_score_samples.R`; any scripts after those two may be run in any order.
 
 ## Citation
 
@@ -45,4 +58,4 @@ If you use or reference our analysis, please cite our work:
 
 [^1]: Bassez A, Vos H, Van Dyck L, Floris G, Arijs I, Desmedt C, Boeckx B, Vanden Bempt M, Nevelsteen I, Lambein K, Punie K, Neven P, Garg AD, Wildiers H, Qian J, Smeets A, Lambrechts D. A single-cell map of intratumoral changes during anti-PD1 treatment of patients with breast cancer. Nat Med. 2021 May;27(5):820-832. doi: 10.1038/s41591-021-01323-8. Epub 2021 May 6. PMID: 33958794.
 
-[^2] Wang, Z.-X. An exact mathematical expression for describing competitive binding of two different ligands to a protein molecule. FEBS Letters 360, 111–114 (1995).
+[^2]: Wang, Z.-X. An exact mathematical expression for describing competitive binding of two different ligands to a protein molecule. FEBS Letters 360, 111–114 (1995).
