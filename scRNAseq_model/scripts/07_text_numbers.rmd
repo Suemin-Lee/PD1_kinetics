@@ -1,0 +1,247 @@
+---
+title: "Kinetics Modeling Numeric Summaries"
+author: "Kavita Krishnan"
+date: "`r today()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(tidyverse)
+library(here)
+library(scales)
+library(kableExtra)
+library(knitr)
+source(here("scripts", "utils.R"))
+source(here("scripts", "kinetics_equations.R"))
+
+# Load scores
+scores <- readr::read_csv(here("results", "lri_scores.csv"), show_col_types = FALSE) |>
+        dplyr::inner_join(pd1_variants, by = "pd1_type") |>
+        dplyr::mutate(
+            occupancy = (bound_pdl1 + bound_pdl2) / conc_pd1,
+            pdl1_share = bound_pdl1 / (bound_pdl1 + bound_pdl2),
+            lambda1 = conc_pdl1 / k_d1,
+            lambda2 = conc_pdl2 / k_d2,
+            rho = conc_pd1 / (conc_pdl1 + conc_pdl2)
+        ) |>
+        dplyr::filter(conc_pd1 > 0, conc_pdl1 + conc_pdl2 > 0)
+
+wt_scores <- filter(scores, pd1_type == "wt")
+
+kd1_wt <- pd1_variants$k_d1[pd1_variants$pd1_type == "wt"]
+kd2_wt <- pd1_variants$k_d2[pd1_variants$pd1_type == "wt"]
+
+order_samples <- wt_scores %>% arrange(occupancy) %>% pull(sample)
+n_samples <- nrow(wt_scores)
+
+## ---------- Single ligand vs competitive binding model ---------- ##
+# Use median receptor concentration for PD1, set range for ligands
+r_fig1 <- median(wt_scores$conc_pd1)
+conc_fig1 <- 10^seq(-1, 5, length.out = 601)
+
+# Single-ligand model
+alone <- tibble(
+    conc = conc_fig1,
+    `PD-L1` = exact_nm(conc_fig1, r_fig1, kd1_wt) / r_fig1,
+    `PD-L2` = exact_nm(conc_fig1, r_fig1, kd2_wt) / r_fig1
+)
+# Competitive
+comp <- competitive_nm(conc_fig1, conc_fig1, r_fig1, kd1_wt, kd2_wt)
+competing <- tibble(
+    conc = conc_fig1,
+    `PD-L1` = comp$bound_ligand1 / r_fig1,
+    `PD-L2` = comp$bound_ligand2 / r_fig1
+)
+# Curves for plotting
+model_compare <- bind_rows(
+    Alone = pivot_longer(alone, -conc, names_to = "ligand", values_to = "theta"),
+    Competing = pivot_longer(competing, -conc, names_to = "ligand", values_to = "theta"),
+    .id = "model"
+) %>%
+    mutate(r_nm = r_fig1)
+model_compare <- select(model_compare, model, conc, ligand, theta)
+# Difference between models
+gap_ribbons <- pivot_wider(model_compare, names_from = model, values_from = theta)
+# Sum of individual models
+naive_sum <- model_compare %>% filter(model == "Alone") %>% summarise(theta = sum(theta), .by = conc)
+
+# Summary values
+over_one <- min(naive_sum$conc[naive_sum$theta > 1])
+max_diff <- gap_ribbons |> group_by(ligand) %>% slice_max(Alone - Competing, n = 1) %>% mutate(diff = Alone - Competing) |> ungroup()
+disagreement <- gap_ribbons |> filter(Alone - Competing > 0.01) |> summarise(conc = min(conc)) %>% pull(conc)
+max_pct <- max(naive_sum$theta)
+
+##---------- WT PD1 occupancy and ligand share ----------##
+
+fig3_df <- wt_scores %>%
+    mutate(
+        sample = factor(sample, levels = order_samples),
+        x = as.integer(sample),
+        expr_pdl2 = conc_pdl2 / (conc_pdl1 + conc_pdl2),
+        bind_pdl2 = bound_pdl2 / (bound_pdl1 + bound_pdl2),
+        bind_pdl1 = bound_pdl1 / (bound_pdl1 + bound_pdl2),
+        expr_pdl1 = conc_pdl1 / (conc_pdl1 + conc_pdl2),
+        pdl2_share = 1-pdl1_share
+    )
+
+# Summary values
+text_nums <- fig3_df |> summarise(min_occ = min(occupancy), max_occ = max(occupancy),
+    median_pdl1_share = median(pdl1_share), median_pdl2_share = median(1 - pdl1_share),
+    n_pdl2_expr = sum(expr_pdl2 > 0.5), n_pdl2_bind = sum(bind_pdl2 > 0.5),
+    median_pdl1_conc = median(conc_pdl1), median_pdl2_conc = median(conc_pdl2),
+    median_bind_pdl2 = median(bind_pdl2), median_expr_pdl2 = median(expr_pdl2),
+    median_expr_pdl1 = median(expr_pdl1), median_bind_pdl1 = median(bind_pdl1))
+
+ratio_shift <- fig3_df |> filter(conc_pdl1 > 0, conc_pdl2 > 0) |>
+    mutate(shift = (bound_pdl2 / bound_pdl1) / (conc_pdl2 / conc_pdl1)) %>%
+    summarise(median_shift = median(shift), min_shift = min(shift), max_shift = max(shift))
+
+##---------- Variant PD1 occupancy and ligand share/source ----------##
+source_scores <- readr::read_csv(here("results", "source_lri_concentration.csv"), show_col_types = FALSE) |>
+    filter(sample %in% wt_scores$sample) |>
+    inner_join(pd1_variants, by = "pd1_type") |>
+    mutate(
+        pdl1_from = if_else(is.na(share_pdl1), 0, pdl1_from),
+        pdl2_from = if_else(is.na(share_pdl2), 0, pdl2_from)
+    )
+
+fig4_sources <- source_scores %>%
+    pivot_longer(c(pdl1_from, pdl2_from), names_to = "ligand", values_to = "bound") %>%
+    mutate(
+        ligand = if_else(ligand == "pdl1_from", "PD-L1", "PD-L2"),
+        source = factor(paste(ligand, pop_labs[custom_broad], sep = "·"), levels = names(source_cols)),
+        sample = factor(sample, levels = order_samples)
+    ) %>%
+    group_by(sample, variant) %>%
+    mutate(fraction = bound / sum(bound)) %>%
+    ungroup() %>%
+    filter(source != "PD-L2·T") # Assuming no PD-L2 on T cells, so no source population
+
+# Summary values
+fig4_occupancy <- scores %>%
+    group_by(variant) %>% summarise(median_occupancy = median(occupancy, na.rm = TRUE), .groups = "drop")
+summary_sources <- fig4_sources |>
+    mutate(mol = stringr::str_extract(source, "PD-L[12]"), pop = stringr::str_extract(source, "(?<=·).*")) |> 
+    group_by(variant, source) |>
+    mutate(median_share = median(fraction, na.rm = TRUE)) |>
+    ungroup() |>
+    select(variant, mol, pop, source, median_share) %>%
+    distinct
+    
+
+max_source <- summary_sources |> 
+    group_by(variant, mol) |>
+    slice_max(median_share, n = 1) |>
+    ungroup()
+
+
+##---------- Ligand binding curves for PD1 variants ----------##
+
+fig5_curves <- tidyr::crossing(
+    select(pd1_variants, variant, k_d1, k_d2),
+    conc_pd1 = seq(0, max(scores$conc_pd1), length.out = 400)
+) %>%
+    mutate(`PD-L1` = conc_pd1 / (k_d1 + conc_pd1), `PD-L2` = conc_pd1 / (k_d2 + conc_pd1)) %>%
+    pivot_longer(c(`PD-L1`, `PD-L2`), names_to = "ligand", values_to = "bound_fraction")
+
+# Summary values
+excess_receptor <- sum(wt_scores$rho > 1)
+med_fracs <- scores %>% group_by(variant) %>%
+    summarise(med_frac_pdl1 = median(bound_pdl1 / conc_pdl1, na.rm = TRUE),
+        med_frac_pdl2 = median(bound_pdl2 / conc_pdl2, na.rm = TRUE),
+        min_frac_pdl1 = min(bound_pdl1 / conc_pdl1, na.rm = TRUE),
+        min_frac_pdl2 = min(bound_pdl2 / conc_pdl2, na.rm = TRUE),
+        max_frac_pdl1 = max(bound_pdl1 / conc_pdl1, na.rm = TRUE),
+        max_frac_pdl2 = max(bound_pdl2 / conc_pdl2, na.rm = TRUE),
+        .groups = "drop")
+
+med_pd1 <- median(wt_scores$conc_pd1)
+median_ref <- fig5_curves %>% filter(conc_pd1 - med_pd1 == min(abs(conc_pd1 - med_pd1)))
+
+```
+
+## Numeric values for use in manuscript
+
+### Single-ligand vs competitive binding model
+
+The sum of the single ligand models exceeeds 100% receptor occupancy when both ligand concentrations are at `r nm(over_one)` nM, with the summed models reaching a maximum receptor occupancy of `r percent(max_pct)` at ligand concentrations `r nm(max(naive_sum$conc))`. Overestimation of ligand binding occurs with a maximum difference of `r percent(max_diff$diff[1])` for ligand `r max_diff$ligand[1]` and `r percent(max_diff$diff[2])` for ligand `r max_diff$ligand[2]`. At low ligand concentrations, the summed single-ligand model and competitive binding model have similar results, with a 1% difference in predicted occupancy occurring at ligand concentrations of `r nm(disagreement)` nM.
+
+Sample ligand concentrations from the scRNAseq dataset range from `r nm(min(wt_scores$conc_pdl1))` nM to `r nm(max(wt_scores$conc_pdl1))` nM for PD-L1 and from `r nm(min(wt_scores$conc_pdl2))` nM to `r nm(max(wt_scores$conc_pdl2))` nM for PD-L2, with median ligand concentrations of `r nm(median(wt_scores$conc_pdl1))` nM for PD-L1 and `r nm(median(wt_scores$conc_pdl2))` nM for PD-L2. The median ligand concentration for both ligands is below the ligand concentration at which the summed single-ligand model exceeds 100% receptor occupancy (`r nm(over_one)` nM).
+
+### WT PD1 occupancy and ligand share
+
+PD-1 occupancy as modeled with WT kinetic rates ranges from `r percent(text_nums$min_occ, accuracy = 0.001)` to `r percent(text_nums$max_occ, accuracy = 0.01)`, with a median occupancy of `r percent(median(wt_scores$occupancy), accuracy = 0.01)`. PD-L1 expression is higher than PD-L2 expression in `r n_samples - text_nums$n_pdl2_expr` of `r n_samples` samples. Median PD-L1 concentration is `r nm(text_nums$median_pdl1_conc)` nM and median PD-L2 concentration is `r nm(text_nums$median_pdl2_conc)` nM, with PD-L1 making up a median of `r percent(text_nums$median_expr_pdl1, accuracy = 0.01)` of total ligand expression (and therefore PD-L2 contributing a median of `r percent(text_nums$median_expr_pdl2, accuracy = 0.01)`). However, bound PD-1 is occupied by more PD-L2 than PD-L1 in `r text_nums$n_pdl2_bind` of `r n_samples` samples, with a median PD-1 occupancy fraction of `r percent(text_nums$median_bind_pdl1, accuracy = 0.01)` for PD-L1 and `r percent(text_nums$median_bind_pdl2, accuracy = 0.01)` for PD-L2. Among samples with both ligands expressed, the median shift in ligand binding ratio relative to the expression ratio is `r round(ratio_shift$median_shift, 2)`, ranging from `r round(ratio_shift$min_shift, 2)` to `r round(ratio_shift$max_shift, 2)`.
+
+### PD1 variant occupancy and ligand share/source
+
+All PD-1 variants result in increased PD-1 occupancy relative to WT (median `r percent(fig4_occupancy$median_occupancy[fig4_occupancy$variant == "Wild type"], accuracy = 0.01)`), with the highest occupancy observed for variant `r fig4_occupancy$variant[which.max(fig4_occupancy$median_occupancy)]` (median `r percent(max(fig4_occupancy$median_occupancy), accuracy = 0.01)`).
+
+```{r variant_occupancy}
+#| tab-cap: "Median PD-1 occupancy by PD-1 variant."
+fig4_occupancy %>%
+    mutate(median_occupancy = percent(median_occupancy, accuracy = 0.01)) %>%
+    knitr::kable(format = "html", colnames = c("Variant", "Median PD-1 Occupancy")) %>%
+    kableExtra::kable_styling("striped")
+```
+
+ The source of bound PD-1 varies by ligand and PD-1 variant, though the source population with the highest median contribution to bound PD-1 is the same for all variants - `r max_source$pop[1]` for PD-L1 and `r max_source$pop[2]` for PD-L2. PD-L1 has the lowest median share of bound PD-1 for variant `r max_source %>% filter(mol == "PD-L1") %>% slice_min(median_share, n = 1) %>% pull(variant)` (median `r max_source %>% filter(mol == "PD-L1") %>% slice_min(median_share, n = 1) %>% pull(median_share) %>% percent(accuracy = 0.01)`), while PD-L2 has the lowest median share of bound PD-1 for variant `r max_source %>% filter(mol == "PD-L2") %>% slice_min(median_share, n = 1) %>% pull(variant)` (median `r max_source %>% filter(mol == "PD-L2") %>% slice_min(median_share, n = 1) %>% pull(median_share) %>% percent(accuracy = 0.01)`). Maximum PD-L1 contribution to bound PD-1 is observed for variant `r max_source %>% filter(mol == "PD-L1") %>% slice_max(median_share, n = 1) %>% pull(variant)` (median `r max_source %>% filter(mol == "PD-L1") %>% slice_max(median_share, n = 1) %>% pull(median_share) %>% percent(accuracy = 0.01)`), while maximum PD-L2 contribution to bound PD-1 is observed for variant `r max_source %>% filter(mol == "PD-L2") %>% slice_max(median_share, n = 1) %>% pull(variant)` (median `r max_source %>% filter(mol == "PD-L2") %>% slice_max(median_share, n = 1) %>% pull(median_share) %>% percent(accuracy = 0.01)`).
+
+ ```{r variant_sources}
+#| tab-cap: "Maximum median contribution to bound PD-1 for PD-L1 and PD-L2 by source population and PD-1 variant."
+max_source %>%
+    mutate(median_share = percent(median_share, accuracy = 0.01)) %>%
+    select(variant, mol, pop, median_share) %>%
+    knitr::kable(format = "html", colnames = c("Variant", "Ligand", "Source Population", "Median Share of Bound PD-1")) %>%
+    kableExtra::kable_styling("striped")
+ ```
+
+ <details><summary>Complete table of median source contributions to bound PD-1 by ligand and PD-1 variant</summary>
+
+```{r variant_sources_full, include = TRUE}
+#| tab-cap: "Median contribution to bound PD-1 for PD-L1 and PD-L2 by source population and PD-1 variant."
+summary_sources %>%
+    mutate(median_share = percent(median_share, accuracy = 0.01)) %>%
+    select(variant, mol, pop, median_share) %>%
+    knitr::kable(format = "html", colnames = c("Variant", "Ligand", "Source Population", "Median Share of Bound PD-1")) %>%
+    kableExtra::kable_styling("striped")
+```
+
+</details>
+
+### Ligand binding curves with excess receptor
+
+Receptor concentration is greater than the sum of ligand concentrations in `r excess_receptor` of `r n_samples` samples, with a median PD-1 concentration of `r nm(med_pd1)` nM compared to a median PD-L1 concentration of `r nm(median(wt_scores$conc_pdl1))` nM and median PD-L2 concentration of `r nm(median(wt_scores$conc_pdl2))` nM, resulting in a median summed ligand concnetration of `r nm2(median(wt_scores %>% mutate(sum_lig = conc_pdl1 + conc_pdl2) %>% pull(sum_lig)))` nM. The median fraction of ligand bound to PD-1 ranges from `r percent(min(med_fracs$min_frac_pdl1), accuracy = 0.01)` to `r percent(max(med_fracs$max_frac_pdl1), accuracy = 0.01)` for PD-L1 and from `r percent(min(med_fracs$min_frac_pdl2), accuracy = 0.01)` to `r percent(max(med_fracs$max_frac_pdl2), accuracy = 0.01)` for PD-L2, with a median fraction of ligand bound of `r percent(med_fracs$med_frac_pdl1[med_fracs$variant == "Wild type"], accuracy = 0.01)` for PD-L1 and `r percent(med_fracs$med_frac_pdl2[med_fracs$variant == "Wild type"], accuracy = 0.01)` for PD-L2 for the WT constants.
+
+```{r ligand_binding}
+#| tab-cap: "Fraction of ligand bound to PD-1 by PD-1 variant."
+med_fracs %>% mutate(range_pdl1 = paste0(percent(med_frac_pdl1, accuracy = 0.01), "(", percent(min_frac_pdl1, accuracy = 0.01), " - ", percent(max_frac_pdl1, accuracy = 0.01), ")"),
+    range_pdl2 = paste0(percent(med_frac_pdl2, accuracy = 0.01), "(", percent(min_frac_pdl2, accuracy = 0.01), " - ", percent(max_frac_pdl2, accuracy = 0.01), ")")) %>%
+    select(variant, range_pdl1, range_pdl2) %>%
+    knitr::kable(format = "html", colnames = c("Variant", "Median (Minimum - Maximum) % PD-L1 Bound", "Median (Minimum - Maximum) % PD-L2 Bound")) %>%
+    kableExtra::kable_styling("striped")
+```
+
+At the median PD-1 concentration of `r nm2(med_pd1)` nM, the median fraction of PD-L1 bound to PD-1 is `r median_ref %>% filter(ligand == "PD-L1", variant == "Wild type") %>% pull(bound_fraction) %>% percent(accuracy = 0.01)` and the median fraction of PD-L2 bound to PD-1 is `r median_ref %>% filter(ligand == "PD-L2", variant == "Wild type") %>% pull(bound_fraction) %>% percent(accuracy = 0.01)` for WT constants. In contrast, the median fraction of PD-L1 bound to PD-1 is `r median_ref %>% filter(ligand == "PD-L1", variant == "Triple") %>% pull(bound_fraction) %>% percent(accuracy = 0.01)` and the median fraction of PD-L2 bound to PD-1 is `r median_ref %>% filter(ligand == "PD-L2", variant == "Triple") %>% pull(bound_fraction) %>% percent(accuracy = 0.01)` for the triple variant.
+
+<details><summary>Complete table of median fraction of ligand bound to PD-1 by PD-1 variant at median PD-1 concentration (24.2 nM)</summary>
+
+```{r ligand_binding_med, include = TRUE}
+#| tab-cap: "Median fraction of each ligand bound to PD-1 at median PD-1 concentration (24.2 nM) by PD-1 variant based on reference curve."
+median_ref %>%
+    mutate(bound_fraction = percent(bound_fraction, accuracy = 0.01)) %>%
+    select(variant, ligand, bound_fraction) %>%
+    knitr::kable(format = "html", colnames = c("Variant", "Ligand", "Median Fraction Bound")) %>%
+    kableExtra::kable_styling("striped")
+
+```
+
+</details>
+
+<details><summary>Session Information</summary>
+
+```{r}
+sessionInfo()
+```
+
+</details>

@@ -24,7 +24,7 @@ kd1_wt <- pd1_variants$k_d1[pd1_variants$pd1_type == "wt"]
 kd2_wt <- pd1_variants$k_d2[pd1_variants$pd1_type == "wt"]
 
 # Use median receptor concentration for PD1, set range for ligands
-r_fig1 <- mean(wt_scores$conc_pd1)
+r_fig1 <- median(wt_scores$conc_pd1)
 conc_fig1 <- 10^seq(-1, 5, length.out = 601)
 
 # Single-ligand model
@@ -90,7 +90,7 @@ ggplot(model_compare, aes(x = conc)) +
         x = "Concentration of each ligand (nM)", y = "Fraction of PD-1 bound",
         colour = NULL, linetype = NULL, fill = NULL,
         title = "Comparison of single-ligand and competitive models for PD-1 binding",
-        subtitle = "[PD-1] = 34.8nM, mean of scRNAseq data."
+        subtitle = "[PD-1] = 24.1nM, median of scRNAseq data."
     ) +
     guides(colour = guide_legend(order = 1, nrow = 2), linetype = guide_legend(order = 2, nrow = 2),
         fill = guide_legend(order = 3, nrow = 2)) +

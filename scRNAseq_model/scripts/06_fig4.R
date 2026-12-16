@@ -1,95 +1,66 @@
-# PD-1 variant engagement with ligands including source populations
+# PD1 variant engagement in excess receptor regime
 
 library(tidyverse)
-library(patchwork)
 library(here)
 source(here("scripts", "utils.R"))
 source(here("scripts", "kinetics_equations.R"))
 
-# Load scores
 scores <- readr::read_csv(here("results", "lri_scores.csv"), show_col_types = FALSE) |>
-        dplyr::inner_join(pd1_variants, by = "pd1_type") |>
-        dplyr::mutate(
-            occupancy = (bound_pdl1 + bound_pdl2) / conc_pd1,
-            pdl1_share = bound_pdl1 / (bound_pdl1 + bound_pdl2),
-            lambda1 = conc_pdl1 / k_d1,
-            lambda2 = conc_pdl2 / k_d2,
-            rho = conc_pd1 / (conc_pdl1 + conc_pdl2)
-        ) |>
-        dplyr::filter(conc_pd1 > 0, conc_pdl1 + conc_pdl2 > 0)
+    dplyr::inner_join(pd1_variants, by = "pd1_type") |>
+    dplyr::mutate(
+        occupancy = (bound_pdl1 + bound_pdl2) / conc_pd1,
+        pdl1_share = bound_pdl1 / (bound_pdl1 + bound_pdl2),
+        lambda1 = conc_pdl1 / k_d1,
+        lambda2 = conc_pdl2 / k_d2,
+        rho = conc_pd1 / (conc_pdl1 + conc_pdl2)
+    ) |>
+    dplyr::filter(conc_pd1 > 0, conc_pdl1 + conc_pdl2 > 0)
 wt_scores <- filter(scores, pd1_type == "wt")
-order_samples <- wt_scores %>% arrange(occupancy) %>% pull(sample)
-n_samples <- nrow(wt_scores)
 
-source_scores <- readr::read_csv(here("results", "source_lri_concentration.csv"), show_col_types = FALSE) |>
-    filter(sample %in% wt_scores$sample) |>
-    inner_join(pd1_variants, by = "pd1_type") |>
-    mutate(
-        pdl1_from = if_else(is.na(share_pdl1), 0, pdl1_from),
-        pdl2_from = if_else(is.na(share_pdl2), 0, pdl2_from)
-    )
+fig_points <- scores |>
+    mutate(`PD-L1` = bound_pdl1 / conc_pdl1, `PD-L2` = bound_pdl2 / conc_pdl2) |>
+    select(variant, conc_pd1, `PD-L1`, `PD-L2`) |>
+    pivot_longer(c(`PD-L1`, `PD-L2`), names_to = "ligand", values_to = "bound_fraction") |>
+    filter(!is.na(bound_fraction))
 
-fig4_occupancy <- scores %>%
-    mutate(sample = factor(sample, levels = order_samples))
+# Receptor-excess reference curve (with excess receptor, fraction of ligand bound approaches [PD1]/(K_D + [PD1]))
+fig5_curves <- tidyr::crossing(
+    select(pd1_variants, variant, k_d1, k_d2),
+    conc_pd1 = seq(0, max(scores$conc_pd1), length.out = 400)
+) %>%
+    mutate(`PD-L1` = conc_pd1 / (k_d1 + conc_pd1), `PD-L2` = conc_pd1 / (k_d2 + conc_pd1)) %>%
+    pivot_longer(c(`PD-L1`, `PD-L2`), names_to = "ligand", values_to = "bound_fraction")
 
-fig4_sources <- source_scores %>%
-    pivot_longer(c(pdl1_from, pdl2_from), names_to = "ligand", values_to = "bound") %>%
-    mutate(
-        ligand = if_else(ligand == "pdl1_from", "PD-L1", "PD-L2"),
-        source = factor(paste(ligand, pop_labs[custom_broad], sep = "·"), levels = names(source_cols)),
-        sample = factor(sample, levels = order_samples)
-    ) %>%
-    group_by(sample, variant) %>%
-    mutate(fraction = bound / sum(bound)) %>%
-    ungroup() %>%
-    filter(source != "PD-L2·T") # No PD-L2 on T cells, so no source population
+pd1_band <- annotate("rect", xmin = quantile(scores$conc_pd1, 0.25), xmax = quantile(scores$conc_pd1, 0.75), ymin = -Inf, ymax = Inf,
+    fill = pd1_col, alpha = 0.12)
 
-expr_df <- wt_scores %>%
-    mutate(
-        sample = factor(sample, levels = order_samples),
-        x = as.integer(sample),
-        expr_pdl2 = conc_pdl2 / (conc_pdl1 + conc_pdl2),
-        bind_pdl2 = bound_pdl2 / (bound_pdl1 + bound_pdl2)
-    )
-
-# Concentrations do not depend on the variant, so the same expression-only reference is drawn in every facet
-fig4_expr <- tidyr::crossing(select(expr_df, sample, x, expr_pdl2), select(pd1_variants, variant))
-
-p_fig4_top <- ggplot(fig4_occupancy, aes(x = sample, y = occupancy)) +
-    geom_point(aes(colour = variant, fill = variant, shape = variant), size = 0.8) +
+ggplot() +
+    pd1_band +
+    geom_vline(xintercept = quantile(scores$conc_pd1, 0.5), linetype = "dashed", colour = pd1_col, linewidth = 0.5) +
+    geom_line(data = fig5_curves, aes(x = conc_pd1, y = bound_fraction, colour = variant), linewidth = 0.5,
+        alpha = 0.65, linetype = "31") +
+    geom_point(
+        data = fig_points,
+        aes(x = conc_pd1, y = bound_fraction, colour = variant, shape = variant, fill = variant),
+        size = 1.5, alpha = 0.6, stroke = 0.25
+    ) +
+    geom_text(data = tibble(ligand = "PD-L1"), aes(x = quantile(scores$conc_pd1, 0.75), y = 1.02), hjust = -0.025, vjust = 0,
+        size = 3, colour = "grey20",
+        label = paste0("Median [PD-1] = ", nm(quantile(scores$conc_pd1, 0.5)), "nM (IQR shaded)")) +
+    facet_wrap(~ligand) +
     scale_colour_manual(values = variant_cols) +
     scale_shape_manual(values = variant_shapes) +
     scale_fill_manual(values = variant_cols) +
-    scale_y_log10(labels = scales::label_percent(accuracy = 0.001, drop0trailing = TRUE),
-        expand = expansion(mult = 0.08)) +
-    labs(x = NULL, y = "% PD-1 bound", colour = "PD-1 variant", shape = "PD-1 variant", fill = "PD-1 variant",
-        title = "Ligand source populations for bound PD-1 across PD-1 variants",
-        subtitle = "Competitive model attributing complexes to population supplying ligand") +
-    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), panel.grid.major.x = element_line(color = "grey95"), panel.grid.minor.y = element_line(color = "grey95"))
-
-p_fig4_bottom <- ggplot(fig4_sources, aes(x = sample, y = fraction, fill = source)) +
-    geom_col(width = 1, colour = "white", linewidth = 0.1) +
-    geom_segment(
-        data = fig4_expr,
-        aes(x = x - 0.45, xend = x + 0.45, y = expr_pdl2, yend = expr_pdl2,
-            linetype = "Expression\nbased share"),
-        colour = "black", linewidth = 0.75, inherit.aes = FALSE
+    scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1.08), breaks = seq(0, 1, 0.25),
+        expand = expansion(0)) +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.02))) +
+    labs(
+        x = "[PD-1] (nM)", y = "Fraction of ligand bound",
+        colour = "PD-1 variant", shape = "PD-1 variant", fill = "PD-1 variant",
+        title = "Ligand saturation curves for PD-1 variants in excess receptor regime",
+        subtitle = "Points: samples under each PD-1 variant. Curves: receptor-excess reference [PD-1] / (K_D + [PD-1])"
     ) +
-    facet_grid(variant ~ .) +
-    scale_fill_manual(values = source_cols, drop = TRUE) +
-    scale_linetype_manual(values = c("Expression\nbased share" = "solid")) +
-    scale_y_continuous(expand = expansion(0), labels = scales::label_percent(), breaks = c(0, 0.25, 0.5, 0.75, 1)) +
-    labs(x = paste0("Sample"),
-        y = "Share of bound PD-1", fill = "Ligand·Source", linetype = NULL) +
-    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), panel.grid = element_blank(),
-        strip.text.y = element_text(angle = 0, size = rel(0.75)), panel.spacing.y = unit(0.75, "lines"),
-        axis.text.y = element_text(size = rel(0.75)), strip.background = element_rect(fill = "gray80"),
-        strip.text = element_text(size = rel(0.85), color = "gray10"))
-
-p_fig4_top / p_fig4_bottom +
-    plot_layout(heights = c(1, 5), guides = "collect") &
     theme(axis.title = element_text(size = rel(0.75)), legend.title = element_text(size = rel(0.75)),
-        legend.text = element_text(size = rel(0.65)), axis.text.y = element_text(size = rel(0.7)), plot.title = element_text(size = rel(0.85)), plot.subtitle = element_text(size = rel(0.75)))
-
-ggsave(here("figures", "ratio_heatmaps_mutations.pdf"), width = 6.4, height = 5.25)
-
+        legend.text = element_text(size = rel(0.65)), axis.text.y = element_text(size = rel(0.7)), plot.title = element_text(size = rel(0.85)), plot.subtitle = element_text(size = rel(0.75)), strip.background = element_rect(fill = "gray80"),
+        strip.text = element_text(size = rel(0.85), color = "gray10"))
+ggsave(here("figures", "binding_regime_curves.pdf"), width = 7.75, height = 3.25)

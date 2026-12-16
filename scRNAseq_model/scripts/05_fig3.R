@@ -1,13 +1,13 @@
-# PDL1 vs PDL2 binding to PD1 in competitive model across scRNAseq data
+# PD-1 variant engagement with ligands including source populations
 
 library(tidyverse)
-library(here)
 library(patchwork)
+library(here)
 source(here("scripts", "utils.R"))
 source(here("scripts", "kinetics_equations.R"))
 
 # Load scores
-scored <- readr::read_csv(here("results", "lri_scores.csv"), show_col_types = FALSE) |>
+scores <- readr::read_csv(here("results", "lri_scores.csv"), show_col_types = FALSE) |>
         dplyr::inner_join(pd1_variants, by = "pd1_type") |>
         dplyr::mutate(
             occupancy = (bound_pdl1 + bound_pdl2) / conc_pd1,
@@ -17,15 +17,34 @@ scored <- readr::read_csv(here("results", "lri_scores.csv"), show_col_types = FA
             rho = conc_pd1 / (conc_pdl1 + conc_pdl2)
         ) |>
         dplyr::filter(conc_pd1 > 0, conc_pdl1 + conc_pdl2 > 0)
+wt_scores <- filter(scores, pd1_type == "wt")
+order_samples <- wt_scores %>% arrange(occupancy) %>% pull(sample)
+n_samples <- nrow(wt_scores)
 
-wt_scored <- filter(scored, pd1_type == "wt")
-order_samples <- wt_scored %>% arrange(occupancy) %>% pull(sample)
-n_samples <- nrow(wt_scored)
+source_scores <- readr::read_csv(here("results", "source_lri_concentration.csv"), show_col_types = FALSE) |>
+    filter(sample %in% wt_scores$sample) |>
+    inner_join(pd1_variants, by = "pd1_type") |>
+    mutate(
+        pdl1_from = if_else(is.na(share_pdl1), 0, pdl1_from),
+        pdl2_from = if_else(is.na(share_pdl2), 0, pdl2_from)
+    )
 
-kd1_wt <- pd1_variants$k_d1[pd1_variants$pd1_type == "wt"]
-kd2_wt <- pd1_variants$k_d2[pd1_variants$pd1_type == "wt"]
+fig4_occupancy <- scores %>%
+    mutate(sample = factor(sample, levels = order_samples))
 
-fig3_df <- wt_scored %>%
+fig4_sources <- source_scores %>%
+    pivot_longer(c(pdl1_from, pdl2_from), names_to = "ligand", values_to = "bound") %>%
+    mutate(
+        ligand = if_else(ligand == "pdl1_from", "PD-L1", "PD-L2"),
+        source = factor(paste(ligand, pop_labs[custom_broad], sep = "·"), levels = names(source_cols)),
+        sample = factor(sample, levels = order_samples)
+    ) %>%
+    group_by(sample, variant) %>%
+    mutate(fraction = bound / sum(bound)) %>%
+    ungroup() %>%
+    filter(source != "PD-L2·T") # No PD-L2 on T cells, so no source population
+
+expr_df <- wt_scores %>%
     mutate(
         sample = factor(sample, levels = order_samples),
         x = as.integer(sample),
@@ -33,40 +52,44 @@ fig3_df <- wt_scored %>%
         bind_pdl2 = bound_pdl2 / (bound_pdl1 + bound_pdl2)
     )
 
-fig3_bars <- fig3_df %>%
-    select(sample, `PD-L1` = bound_pdl1, `PD-L2` = bound_pdl2) %>%
-    pivot_longer(c(`PD-L1`, `PD-L2`), names_to = "ligand", values_to = "bound") %>%
-    group_by(sample) %>%
-    mutate(fraction = bound / sum(bound)) %>%
-    ungroup() %>%
-    mutate(ligand = factor(ligand, levels = c("PD-L1", "PD-L2")))
+# Concentrations do not depend on the variant, so the same expression-only reference is drawn in every facet
+fig4_expr <- tidyr::crossing(select(expr_df, sample, x, expr_pdl2), select(pd1_variants, variant))
 
-p_fig3_top <- ggplot(fig3_df, aes(x = sample, y = occupancy)) +
-    geom_point(colour = "black", size = 1) +
-    scale_y_log10(labels = scales::label_percent(accuracy = 0.0001, drop0trailing = TRUE),
+p_fig4_top <- ggplot(fig4_occupancy, aes(x = sample, y = occupancy)) +
+    geom_point(aes(colour = variant, fill = variant, shape = variant), size = 0.8) +
+    scale_colour_manual(values = variant_cols) +
+    scale_shape_manual(values = variant_shapes) +
+    scale_fill_manual(values = variant_cols) +
+    scale_y_log10(labels = scales::label_percent(accuracy = 0.001, drop0trailing = TRUE),
         expand = expansion(mult = 0.08)) +
-    labs(x = NULL, y = "% PD-1 bound", title = "Fraction of bound PD-1 held by each ligand",
-        subtitle = paste0("Competitive model with WT PD-1 affinities (K_D1/K_D2 = ",
-            round(kd1_wt / kd2_wt, 1), ") in scRNAseq")) +
+    labs(x = NULL, y = "% PD-1 bound", colour = "PD-1 variant", shape = "PD-1 variant", fill = "PD-1 variant",
+        title = "Ligand source populations for bound PD-1 across PD-1 variants",
+        subtitle = "Competitive model attributing complexes to population supplying ligand") +
     theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), panel.grid.major.x = element_line(color = "grey95"), panel.grid.minor.y = element_line(color = "grey95"))
 
-p_fig3_bottom <- ggplot(fig3_bars, aes(x = sample, y = fraction, fill = ligand)) +
+p_fig4_bottom <- ggplot(fig4_sources, aes(x = sample, y = fraction, fill = source)) +
     geom_col(width = 1, colour = "white", linewidth = 0.1) +
     geom_segment(
-        data = fig3_df,
+        data = fig4_expr,
         aes(x = x - 0.45, xend = x + 0.45, y = expr_pdl2, yend = expr_pdl2,
             linetype = "Expression\nbased share"),
         colour = "black", linewidth = 0.75, inherit.aes = FALSE
     ) +
-    scale_fill_manual(values = lig_cols) +
+    facet_grid(variant ~ .) +
+    scale_fill_manual(values = source_cols, drop = TRUE) +
     scale_linetype_manual(values = c("Expression\nbased share" = "solid")) +
-    scale_y_continuous(expand = expansion(0), labels = scales::label_percent(), breaks = seq(0, 1, 0.25)) +
+    scale_y_continuous(expand = expansion(0), labels = scales::label_percent(), breaks = c(0, 0.25, 0.5, 0.75, 1)) +
     labs(x = paste0("Sample"),
-        y = "Share of bound PD-1", fill = "Ligand", linetype = NULL) +
-    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), panel.grid = element_blank())
+        y = "Share of bound PD-1", fill = "Ligand·Source", linetype = NULL) +
+    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), panel.grid = element_blank(),
+        strip.text.y = element_text(angle = 0, size = rel(0.75)), panel.spacing.y = unit(0.75, "lines"),
+        axis.text.y = element_text(size = rel(0.75)), strip.background = element_rect(fill = "gray80"),
+        strip.text = element_text(size = rel(0.85), color = "gray10"))
 
-p_fig3_top / p_fig3_bottom +
-    plot_layout(heights = c(1, 2.2), guides = "collect") &
+p_fig4_top / p_fig4_bottom +
+    plot_layout(heights = c(1, 5), guides = "collect") &
     theme(axis.title = element_text(size = rel(0.75)), legend.title = element_text(size = rel(0.75)),
-        legend.text = element_text(size = rel(0.65)), axis.text = element_text(size = rel(0.6)), plot.title = element_text(size = rel(0.85)), plot.subtitle = element_text(size = rel(0.75)))
-ggsave(here("figures", "ligand_ratio_wt.pdf"), width = 5.9, height = 3.3)
+        legend.text = element_text(size = rel(0.65)), axis.text.y = element_text(size = rel(0.7)), plot.title = element_text(size = rel(0.85)), plot.subtitle = element_text(size = rel(0.75)))
+
+ggsave(here("figures", "ratio_heatmaps_mutations.pdf"), width = 6.4, height = 5.25)
+
