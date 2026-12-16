@@ -4,7 +4,7 @@ Analysis code accompanying the manuscript [title of our very cool manuscript her
 
 PD-1 is engaged by two ligands, PD-L1 and PD-L2 that compete for the same region of the receptor. In this work, we [insert summary once we sort that out].
 
-This work consists of two major parts: residence time inference and competitive kinetics modeling with single cell RNA sequencing (scRNAseq). Reproducible analyis in this repository is therefore split into these two major portions.
+This work consists of two major parts: residence time inference and competitive kinetics modeling with single cell RNA sequencing (scRNAseq). Reproducible analysis in this repository is therefore split into these two major portions.
 
 ## [Suemin your stuff goes here]
 
@@ -19,7 +19,7 @@ The scRNAseq data is publicly available and not included here. See [`dscRNAseq_m
 
 ### Running the analysis
 
-Scripts resolve paths using the `here` package, anchored within the `scRNAseq_model` directory by the `.here` file at the root. **Scripts must be run inside the `scRNAse_model` directory for the paths to resolve correctly.**
+Scripts resolve paths using the `here` package, anchored within the `scRNAseq_model` directory by the `.here` file at the root. **Scripts must be run inside the `scRNAseq_model` directory for the paths to resolve correctly.**
 
 Scripts are named with a numbered prefix to indicate run order. The project environment is managed with `renv`; once the environment is set up, scripts can be sourced in the appropriate order.
 
